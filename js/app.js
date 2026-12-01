@@ -25,7 +25,7 @@ function compareRoute() {
     const resultDiv = document.getElementById("comparisonResult");
 
     if (fromName === toName) {
-        resultDiv.innerHTML = `<div class="alert alert-warning">Karunakara wenas stations 2k thoranna!</div>`;
+        resultDiv.innerHTML = `<div class="alert alert-warning">Please select two different stations or cities!</div>`;
         return;
     }
 
@@ -47,8 +47,8 @@ function compareRoute() {
     resultDiv.innerHTML = `
         <div class="alert ${trainWins ? 'alert-success' : 'alert-primary'} fw-bold shadow-sm mb-4">
             💡 Smart Recommendation: ${trainWins 
-                ? `Me gamanata <u>Train</u> eke yana eka godak labadai (Rs. ${busFare - trainFare} ithurui) saha traffic nathi nisa pahasui!` 
-                : `Me gamanata <u>Bus (Expressway/Intercity)</u> eke yana eka peya ${(trainHours - busHours).toFixed(1)}k ikman!`}
+                ? `Taking the <u>Train</u> is more economical (saves Rs. ${busFare - trainFare}) and avoids road traffic!` 
+                : `Taking the <u>Bus (Expressway/Intercity)</u> is faster by ${(trainHours - busHours).toFixed(1)} hours!`}
         </div>
         <div class="row g-4">
             <div class="col-md-6">
@@ -58,9 +58,9 @@ function compareRoute() {
                         ${trainWins ? '<span class="badge bg-success">BEST VALUE</span>' : ''}
                     </div>
                     <hr>
-                    <p class="mb-2"><strong>📏 Dura (Distance):</strong> ${distanceKm} km</p>
-                    <p class="mb-2"><strong>⏱️ Yana Welawa:</strong> ~${trainHours} Hours</p>
-                    <p class="mb-3"><strong>💳 Est. Ticket Mila:</strong> Rs. ${trainFare}.00</p>
+                    <p class="mb-2"><strong>📏 Distance:</strong> ${distanceKm} km</p>
+                    <p class="mb-2"><strong>⏱️ Est. Travel Time:</strong> ~${trainHours} Hours</p>
+                    <p class="mb-3"><strong>💳 Est. Ticket Fare:</strong> Rs. ${trainFare}.00</p>
                     <a href="train.html" class="btn btn-success w-100 fw-bold">Live Train Map & Book Ticket →</a>
                 </div>
             </div>
@@ -71,9 +71,9 @@ function compareRoute() {
                         ${!trainWins ? '<span class="badge bg-primary">FASTEST</span>' : ''}
                     </div>
                     <hr>
-                    <p class="mb-2"><strong>📏 Dura (Distance):</strong> ${distanceKm} km</p>
-                    <p class="mb-2"><strong>⏱️ Yana Welawa:</strong> ~${busHours} Hours ${isExpressway ? '(Highway)' : ''}</p>
-                    <p class="mb-3"><strong>💳 Est. Ticket Mila:</strong> Rs. ${busFare}.00</p>
+                    <p class="mb-2"><strong>📏 Distance:</strong> ${distanceKm} km</p>
+                    <p class="mb-2"><strong>⏱️ Est. Travel Time:</strong> ~${busHours} Hours ${isExpressway ? '(Highway)' : ''}</p>
+                    <p class="mb-3"><strong>💳 Est. Ticket Fare:</strong> Rs. ${busFare}.00</p>
                     <a href="bus.html" class="btn btn-primary w-100 fw-bold">Live Bus Map & Book Seat →</a>
                 </div>
             </div>
@@ -110,7 +110,7 @@ function renderScenicChartAndCards(fromCity, toCity) {
             data: {
                 labels: labels,
                 datasets: [{
-                    label: `${fromCity.name} Sita Thiyena Dura (km)`,
+                    label: `Distance from ${fromCity.name} (km)`,
                     data: distancesFromOrigin,
                     backgroundColor: ['#0f766e', '#1e3a8a', '#f59e0b', '#10b981', '#6366f1'],
                     borderRadius: 8
@@ -134,7 +134,7 @@ function renderScenicChartAndCards(fromCity, toCity) {
                         <span class="badge bg-warning text-dark mb-2">📍 ${p.nearCity} (${p.distFromCityKm} km from station)</span>
                         <h5 class="fw-bold">${p.name}</h5>
                         <p class="text-muted small mb-2">${p.desc}</p>
-                        <div class="fw-bold text-primary small">Total from ${fromCity.name}: ${distancesFromOrigin[idx]} km</div>
+                        <div class="fw-bold text-primary small">Total Distance from ${fromCity.name}: ${distancesFromOrigin[idx]} km</div>
                     </div>
                 </div>
             </div>
@@ -196,7 +196,7 @@ function renderLiveReports(transitType) {
     const votedIds = JSON.parse(localStorage.getItem("lt_voted")) || [];
 
     if (reports.length === 0) {
-        feedDiv.innerHTML = `<p class="text-muted small">Danata active reports na. Palaweni report eka oya danna!</p>`;
+        feedDiv.innerHTML = `<p class="text-muted small">No active reports right now. Be the first passenger to post an update!</p>`;
         return;
     }
 
@@ -270,7 +270,7 @@ function submitLiveReport(event, transitType) {
     localStorage.setItem("lt_reports", JSON.stringify(all));
     event.target.reset();
     renderLiveReports(transitType);
-    alert("✅ Live report added! Pin eka winadi 15k map eke pennanawa.");
+    alert("✅ Live report submitted! Your pin will remain active on the map for 15 minutes.");
 }
 
 function voteReport(reportId, voteType, transitType) {
@@ -383,7 +383,7 @@ function updateTotalFare() {
 function completePayment(event) {
     event.preventDefault();
     if (selectedSeats.length === 0) {
-        alert("⚠️ Karunakara aduma tharame seat 1k wath select karanna!");
+        alert("⚠️ Please select at least one seat before proceeding!");
         return;
     }
 
@@ -406,7 +406,7 @@ function completePayment(event) {
     bookings.unshift(newBooking);
     localStorage.setItem("lt_bookings", JSON.stringify(bookings));
 
-    alert(`🎉 Payment Successful! Ticket Ref: ${bookingRef}`);
+    alert(`🎉 Payment Successful! Ticket Reference: ${bookingRef}`);
     window.location.href = "my-tickets.html";
 }
 
@@ -417,7 +417,7 @@ function renderMyTickets() {
 
     const bookings = getBookings();
     if (bookings.length === 0) {
-        container.innerHTML = `<div class="alert alert-info">Thama tickets book karala na. <a href="index.html">Home page</a> ekata gihin ticket ekak book karanna!</div>`;
+        container.innerHTML = `<div class="alert alert-info">No tickets booked yet. Visit the <a href="index.html" class="fw-bold">Home page</a> to compare routes and book a ticket!</div>`;
         return;
     }
 
@@ -449,3 +449,5 @@ function renderMyTickets() {
         });
     });
 }
+   
+
