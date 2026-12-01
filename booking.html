@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Booking & Payment | LankaTransit Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="initBookingPage()">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🇱🇰 LankaTransit Pro</a>
+        <div class="navbar-nav ms-auto gap-2">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="train.html">🚆 Live Train</a>
+            <a class="nav-link" href="bus.html">🚌 Live Bus</a>
+            <a class="nav-link" href="my-tickets.html">🎟️ My Tickets</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div class="card card-modern p-4 mb-4 bg-dark text-white">
+        <h3 id="bookingTitle" class="fw-bold text-warning mb-1">Select Seats</h3>
+        <p id="bookingRoute" class="mb-0 text-light"></p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card card-modern p-4 text-center">
+                <h5 class="fw-bold mb-3">1. Select Your Seats</h5>
+                <div class="d-flex justify-content-center gap-3 small mb-3">
+                    <span>🟩 Available</span>
+                    <span>🟨 Selected</span>
+                    <span>🟥 Booked</span>
+                </div>
+                <div id="seatGrid" class="seat-grid mb-3"></div>
+                <p class="mb-0">Selected Seats: <strong id="selectedSeatsDisplay" class="text-primary">None</strong></p>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card card-modern p-4">
+                <h5 class="fw-bold mb-3">2. Passenger & Payment Details</h5>
+                <form onsubmit="completePayment(event)">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">From Station/Stop</label>
+                            <select id="bookFrom" class="form-select" onchange="updateTotalFare()"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">To Station/Stop</label>
+                            <select id="bookTo" class="form-select" onchange="updateTotalFare()"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Travel Date</label>
+                            <input type="date" id="travelDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Passenger Name</label>
+                            <input type="text" id="passengerName" class="form-control" placeholder="Kasun Perera" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Mobile Number</label>
+                            <input type="tel" id="passengerPhone" class="form-control" placeholder="0771234567" required>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-light border mb-3">
+                        <label class="form-label fw-bold">💳 Select Payment Method</label>
+                        <select id="paymentMethod" class="form-select mb-3">
+                            <option value="Visa / MasterCard">💳 Visa / MasterCard</option>
+                            <option value="LankaQR">📱 LankaQR Instant Scan</option>
+                            <option value="Dialog eZ Cash">📲 Dialog eZ Cash / mCash</option>
+                        </select>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Card / Mobile No (e.g. 4532 **** 1234)" required>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="password" class="form-control" placeholder="CVV/PIN" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="fw-bold text-success mb-0">Total: <span id="totalPriceDisplay">Rs. 0.00</span></h4>
+                        <button type="submit" class="btn btn-success btn-lg fw-bold px-4">Pay & Generate QR Ticket →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
