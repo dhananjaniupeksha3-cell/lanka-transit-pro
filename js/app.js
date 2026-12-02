@@ -410,7 +410,7 @@ function completePayment(event) {
     window.location.href = "my-tickets.html";
 }
 
-// 4. MY TICKETS & QR RENDERER
+// 4. MY TICKETS & QR RENDERER (With Delete/Cancel Button)
 function renderMyTickets() {
     const container = document.getElementById("ticketsContainer");
     if (!container) return;
@@ -435,7 +435,10 @@ function renderMyTickets() {
                 <div class="col-md-4 text-center">
                     <div id="qr-${i}" class="d-inline-block p-2 border rounded bg-white"></div>
                     <div class="small text-muted mt-1">Scan at Station / Bus</div>
-                    <button class="btn btn-sm btn-outline-dark mt-2" onclick="window.print()">🖨️ Print Ticket</button>
+                    <div class="d-flex justify-content-center gap-2 mt-2">
+                        <button class="btn btn-sm btn-outline-dark" onclick="window.print()">🖨️ Print</button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteTicket(${i})">🗑️ Cancel</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -449,5 +452,14 @@ function renderMyTickets() {
         });
     });
 }
+
+function deleteTicket(index) {
+    if (!confirm("Are you sure you want to cancel and delete this ticket?")) return;
+    const bookings = getBookings();
+    bookings.splice(index, 1);
+    localStorage.setItem("lt_bookings", JSON.stringify(bookings));
+    renderMyTickets();
+}
+
    
 
